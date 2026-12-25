@@ -6,4 +6,4 @@ Site vitrine d'El Jefe Studio, studio de production audiovisuelle à Lyon (maria
 - `reel/` : les vidéos de la section Réalisations
 - `bande-annonce-web.mp4` : la bande-annonce affichée dans le viseur de l'accueil
 
-Hébergement : Netlify, relié à ce dépôt. Le formulaire de contact passe par Netlify Forms.
+Hébergement : GitHub Pages. Le formulaire de contact passe par Formspree.

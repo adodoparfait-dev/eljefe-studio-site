@@ -325,9 +325,9 @@ nav ul a.on{color:var(--ink)}nav ul a.on::after{transform:scaleX(1)}
     <div><small>Basé à</small><span>Lyon, déplacements dans toute la France</span></div>
    </div>
   </div>
-  <form id="f" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-   <input type="hidden" name="form-name" value="contact">
-   <p hidden><label>Ne pas remplir<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <form id="f" name="contact" method="POST" novalidate>
+   <input type="hidden" name="_subject" value="Nouvelle demande · El Jefe Studio">
+   <p hidden><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
    <label>Nom<input id="nom" name="nom" autocomplete="name" required></label>
    <label>E-mail<input id="email" name="email" type="email" autocomplete="email" required></label>
    <label>Type de projet
@@ -420,13 +420,15 @@ R.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 const $=i=>document.getElementById(i);
+const FORMSPREE=''; // identifiant du formulaire Formspree, ex. 'xyzabcd'
 $('f').addEventListener('submit',async e=>{
  e.preventDefault();
  if(!$('nom').value.trim()||!$('email').value.trim()){($('nom').value.trim()?$('email'):$('nom')).focus();return}
  const d=$('date').value?new Date($('date').value+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'à définir';
  const b=$('send');b.disabled=true;b.textContent='Envoi…';
  try{
-  const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData($('f'))).toString()});
+  if(!FORMSPREE)throw 0;
+  const r=await fetch('https://formspree.io/f/'+FORMSPREE,{method:'POST',headers:{'Accept':'application/json'},body:new FormData($('f'))});
   if(!r.ok)throw 0;
   $('ok').style.display='block';$('out').style.display='none';$('f').querySelectorAll('input:not([type=hidden]),textarea').forEach(x=>x.value='');
   b.textContent='Demande envoyée';$('ok').scrollIntoView({block:'nearest'});return;
