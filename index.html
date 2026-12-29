@@ -162,12 +162,15 @@ footer img{height:64px;width:auto;mix-blend-mode:screen}
 .coords a.ig{color:var(--gold2);text-decoration:none;font-weight:600}.coords a.ig:hover,.coords a.ig:focus-visible{text-decoration:underline}
 
 /* cursor light */
-#glowc,#glowc{width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(242,180,0,.16),rgba(242,180,0,.06) 40%,transparent 70%);mix-blend-mode:screen;z-index:1}
-body.cur #glowc,body.cur .spot{position:relative;isolation:isolate}
+#glowwrap{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+#glowc{position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(242,180,0,.16),rgba(242,180,0,.06) 40%,transparent 70%);mix-blend-mode:screen;opacity:0;transition:opacity .4s}
+body.cur #glowc{opacity:1}
+.spot{position:relative;isolation:isolate}
 .spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(242,180,0,.16),transparent 60%)}
 .spot:hover::before{opacity:1}
 .spot:hover{border-color:rgba(242,180,0,.55)}
-@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){#glowc,.soon{display:inline-block;margin:0 10px 8px 0;padding:6px 14px;border:1.5px solid var(--gold);border-radius:999px;color:var(--gold2);font-size:14px;font-weight:600;letter-spacing:.02em}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){#glowwrap{display:none}}
+.soon{display:table;margin:0 0 14px;padding:6px 14px;border:1.5px solid var(--gold);border-radius:999px;color:var(--gold2);font-size:14px;font-weight:600;letter-spacing:.02em}
 /* motion */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
@@ -362,7 +365,7 @@ nav ul a.on{color:var(--ink)}nav ul a.on::after{transform:scaleX(1)}
 
 <div id="dock" aria-label="Navigation rapide"><a href="#services">Services</a><a href="#tarifs">Tarifs</a><a href="#realisations">Films</a><a href="#contact">Contact</a></div>
 <button id="top" type="button" aria-label="Retour en haut"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="tr" cx="28" cy="28" r="25"/><circle class="pr" cx="28" cy="28" r="25" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><span aria-hidden="true">↑</span></button>
-<div id="glowc" aria-hidden="true"></div>
+<div id="glowwrap" aria-hidden="true"><div id="glowc"></div></div>
 <footer>
  <div class="wrap">
   <img src="logo-nav.jpg" alt="El Jefe Studio" width="300" height="180">
