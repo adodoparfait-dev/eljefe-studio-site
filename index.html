@@ -162,20 +162,12 @@ footer img{height:64px;width:auto;mix-blend-mode:screen}
 .coords a.ig{color:var(--gold2);text-decoration:none;font-weight:600}.coords a.ig:hover,.coords a.ig:focus-visible{text-decoration:underline}
 
 /* cursor light */
-#glowc,#ring{position:fixed;left:0;top:0;pointer-events:none;z-index:50;opacity:0;transition:opacity .4s}
-#glowc{width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(242,180,0,.16),rgba(242,180,0,.06) 40%,transparent 70%);mix-blend-mode:screen;z-index:1}
-#ring{width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid rgba(255,214,90,.85);display:grid;place-items:center;transition:opacity .3s,width .3s,height .3s,margin .3s,background .3s,border-color .3s}
-#ring span{font:600 12px Poppins,sans-serif;color:#1a1200;letter-spacing:.04em;opacity:0;transition:opacity .2s}
-#ring.big{width:78px;height:78px;margin:-39px 0 0 -39px;background:rgba(255,214,90,.92);border-color:transparent}
-#ring.big span{opacity:1}
-#ring.mid{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(242,180,0,.14)}
-body.cur #glowc,body.cur #ring{opacity:1}
-.spot{position:relative;isolation:isolate}
+#glowc,#glowc{width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(242,180,0,.16),rgba(242,180,0,.06) 40%,transparent 70%);mix-blend-mode:screen;z-index:1}
+body.cur #glowc,body.cur .spot{position:relative;isolation:isolate}
 .spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(242,180,0,.16),transparent 60%)}
 .spot:hover::before{opacity:1}
 .spot:hover{border-color:rgba(242,180,0,.55)}
-@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){#glowc,#ring{display:none}}
-/* motion */
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){#glowc,/* motion */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 .hero .tag,.hero h1,.hero .lead,.hero .cta,.hero .strip,.hero .pic{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
@@ -369,7 +361,7 @@ nav ul a.on{color:var(--ink)}nav ul a.on::after{transform:scaleX(1)}
 
 <div id="dock" aria-label="Navigation rapide"><a href="#services">Services</a><a href="#tarifs">Tarifs</a><a href="#realisations">Films</a><a href="#contact">Contact</a></div>
 <button id="top" type="button" aria-label="Retour en haut"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="tr" cx="28" cy="28" r="25"/><circle class="pr" cx="28" cy="28" r="25" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><span aria-hidden="true">↑</span></button>
-<div id="glowc" aria-hidden="true"></div><div id="ring" aria-hidden="true"><span></span></div>
+<div id="glowc" aria-hidden="true"></div>
 <footer>
  <div class="wrap">
   <img src="logo-nav.jpg" alt="El Jefe Studio" width="300" height="180">
@@ -483,13 +475,11 @@ $('copy').addEventListener('click',async()=>{
 {const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  document.querySelectorAll('#svc article,.plan,.faq details,.reel figure .frame,form').forEach(e=>e.classList.add('spot'));
  document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.spot');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');}},{passive:true});
- if(fine&&!rm){const g=document.getElementById('glowc'),R=document.getElementById('ring'),L=R.querySelector('span');let x=innerWidth/2,y=innerHeight/2,gx=x,gy=y,rx=x,ry=y;
-  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;document.body.classList.add('cur');
-   const t=e.target.closest?e.target:null;const v=t&&t.closest('video,.vfw'),a=t&&t.closest('a,button,summary,label,select,input,textarea');
-   const hero=t&&t.closest('.vfw')&&!t.closest('#snd');R.classList.toggle('big',!!v&&!(t.closest('#snd')));R.classList.toggle('mid',(!v&&!!a)||!!(t.closest('#snd')));L.textContent=hero?'Son':(v?'Lire':'');},{passive:true});
+ if(fine&&!rm){const g=document.getElementById('glowc');let x=innerWidth/2,y=innerHeight/2,gx=x,gy=y;
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;document.body.classList.add('cur');},{passive:true});
   document.addEventListener('pointerleave',()=>document.body.classList.remove('cur'));
   document.getElementById('ba').addEventListener('click',()=>document.getElementById('snd').click());
-  (function loop(){gx+=(x-gx)*0.08;gy+=(y-gy)*0.08;rx+=(x-rx)*0.35;ry+=(y-ry)*0.35;g.style.transform=`translate(${gx}px,${gy}px)`;R.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop);})();}}
+  (function loop(){gx+=(x-gx)*0.08;gy+=(y-gy)*0.08;g.style.transform=`translate(${gx}px,${gy}px)`;requestAnimationFrame(loop);})();}}
 </script>
 </body>
 </html>
