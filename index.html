@@ -429,7 +429,7 @@ R.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 const $=i=>document.getElementById(i);
-const FORMSPREE=''; // identifiant du formulaire Formspree, ex. 'xyzabcd'
+const FORMSPREE='xjyrldyq';
 $('f').addEventListener('submit',async e=>{
  e.preventDefault();
  if(!$('nom').value.trim()||!$('email').value.trim()){($('nom').value.trim()?$('email'):$('nom')).focus();return}
