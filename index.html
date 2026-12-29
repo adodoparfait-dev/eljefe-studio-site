@@ -167,7 +167,8 @@ body.cur #glowc,body.cur .spot{position:relative;isolation:isolate}
 .spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(242,180,0,.16),transparent 60%)}
 .spot:hover::before{opacity:1}
 .spot:hover{border-color:rgba(242,180,0,.55)}
-@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){#glowc,/* motion */
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){#glowc,.soon{display:inline-block;margin:0 10px 8px 0;padding:6px 14px;border:1.5px solid var(--gold);border-radius:999px;color:var(--gold2);font-size:14px;font-weight:600;letter-spacing:.02em}
+/* motion */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 .hero .tag,.hero h1,.hero .lead,.hero .cta,.hero .strip,.hero .pic{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
@@ -221,7 +222,7 @@ nav ul a.on{color:var(--ink)}nav ul a.on::after{transform:scaleX(1)}
    <h1>Votre mariage, filmé comme un film de cinéma.</h1>
    <p class="lead">Des préparatifs à la dernière danse, nous racontons votre journée en un film souvenir et une bande-annonce à partager. Le studio écrit, tourne et monte aussi films, publicités et événements, depuis Lyon.</p>
    <div class="cta">
-    <a class="btn" href="#contact">Réserver ma date</a>
+    <a class="btn" href="#contact">Me contacter</a>
     <a class="btn ghost" href="#realisations">Voir les réalisations</a>
    </div>
    <div class="strip"><span>Écriture</span><span>Tournage</span><span>Montage</span><span>Étalonnage</span><span>Son</span></div>
@@ -276,7 +277,7 @@ nav ul a.on{color:var(--ink)}nav ul a.on::after{transform:scaleX(1)}
 <section class="band" id="tarifs">
  <div class="wrap">
   <h2>Formules mariage</h2>
-  <p class="lead">Tarifs de lancement, réservés aux premiers couples. Chaque formule commence par un questionnaire et un appel pour préparer le fil de votre film.</p>
+  <p class="lead"><span class="soon">Réservations 2027 bientôt ouvertes</span> Tarifs de lancement, réservés aux premiers couples. Chaque formule commence par un questionnaire et un appel pour préparer le fil de votre film.</p>
   <div class="plans" id="plans"></div>
   <div class="terms">
    <span><b>Acompte</b> 30 % pour bloquer la date</span>
@@ -312,7 +313,7 @@ nav ul a.on{color:var(--ink)}nav ul a.on::after{transform:scaleX(1)}
  <div class="wrap">
   <h2>Questions fréquentes</h2>
   <details><summary>Quand est-ce que je reçois mes vidéos ?</summary><p>La bande-annonce verticale arrive sous 72&nbsp;h, pour la partager pendant que tout le monde en parle encore. Le film souvenir est livré en 3 à 6 semaines selon la formule.</p></details>
-  <details><summary>Comment réserver notre date ?</summary><p>Envoyez votre demande avec le formulaire. On s'appelle pour parler de votre journée, puis vous recevez un devis. La date est bloquée à la signature, avec un acompte de 30 %.</p></details>
+  <details><summary>Comment réserver notre date ?</summary><p>Les réservations 2027 ouvrent bientôt. En attendant, écrivez-nous avec le formulaire : on fait connaissance, on parle de votre journée, et vous serez parmi les premiers informés de l'ouverture des dates.</p></details>
   <details><summary>Vous vous déplacez en dehors de Lyon ?</summary><p>Oui, partout en France. Au-delà de 50 km autour de Lyon, les frais de déplacement sont indiqués clairement dans le devis.</p></details>
   <details><summary>Avec quel matériel filmez-vous ?</summary><p>Deux caméras stabilisées pour des images fluides, et un micro sans fil pour enregistrer vos vœux et les discours avec un son clair.</p></details>
   <details><summary>Quelle musique sera dans notre film ?</summary><p>Uniquement des musiques sous licence, pour que vous puissiez publier votre film sur Instagram, TikTok ou YouTube sans qu'il soit bloqué. Vous pouvez nous indiquer vos styles préférés.</p></details>
@@ -394,7 +395,7 @@ const plans=[
  ['Cinéma','Des préparatifs à la première danse, environ 9 h',['Bande-annonce verticale de 60\u00a0à\u00a090\u00a0s','Film souvenir de 4 à 6 min','30 clips bruts sélectionnés','Questionnaire et appel de préparation'],'750 €',1],
  ['Prestige','Journée complète, jusqu\'à la soirée',['Bande-annonce verticale de 60\u00a0à\u00a090\u00a0s','Film souvenir de 8 à 10 min','Teaser envoyé le soir même','Tous les clips bruts','Questionnaire et appel de préparation'],'1 100 €',0]
 ];
-document.getElementById('plans').innerHTML=plans.map(([n,h,li,p,st])=>`<article class="plan${st?' star':''}">${st?'<span class="badge">Recommandée</span>':''}<h3>${n}</h3><p class="hrs">${h}</p><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><div class="price">${p}<small>Tarif de lancement</small></div><a class="btn${st?'':' ghost'}" href="#contact" data-plan="${n}">Réserver cette formule</a></article>`).join('');
+document.getElementById('plans').innerHTML=plans.map(([n,h,li,p,st])=>`<article class="plan${st?' star':''}">${st?'<span class="badge">Recommandée</span>':''}<h3>${n}</h3><p class="hrs">${h}</p><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><div class="price">${p}<small>Tarif de lancement</small></div><a class="btn${st?'':' ghost'}" href="#contact" data-plan="${n}">Me contacter</a></article>`).join('');
 document.getElementById('plans').addEventListener('click',e=>{const a=e.target.closest('[data-plan]');if(!a)return;document.getElementById('type').value='Mariage';const m=document.getElementById('msg');if(!m.value.trim())m.value='Formule '+a.dataset.plan+' : ';});
 const steps=[
  ['Écoute','On échange sur votre idée, votre public et votre budget.'],
