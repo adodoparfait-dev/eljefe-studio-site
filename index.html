@@ -122,6 +122,7 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--gold2)}
 .frame{background:#000}.frame video{width:100%;height:100%;object-fit:cover;display:block}
 .reel figure.v{flex-basis:min(48vw,230px)}.reel figure.v .frame{aspect-ratio:9/16}
 .reel{align-items:flex-start}
+.reel figure:not(.v){margin-top:calc((min(48vw,230px)*16/9 - min(78vw,400px)*9/16)/2)}
 figcaption{color:var(--mute);font-size:15px;margin-top:10px}figcaption b{display:block;color:var(--ink,#f6efe2);font-weight:600;margin-bottom:2px}
 /* faq */
 .faq .wrap{max-width:860px}
