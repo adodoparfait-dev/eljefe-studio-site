@@ -222,6 +222,18 @@ footer.flat{position:relative}
 .cubesr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(prefers-reduced-motion:reduce){.cube{transition:none}}
 
+/* rubik photo cube */
+#realisations{overflow-x:clip}
+.rubik{--s:min(260px,58vw);position:relative;width:var(--s);height:var(--s);margin:56px auto 76px;perspective:1200px}
+.rubik::before{content:"";position:absolute;left:-60%;right:-60%;top:-40%;bottom:-50%;background:radial-gradient(45% 40% at 50% 50%,rgba(242,180,0,.22),transparent 70%);z-index:-1;pointer-events:none}
+.rubik::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-34%;height:24%;background:radial-gradient(50% 50% at 50% 50%,rgba(242,180,0,.3),transparent 70%);filter:blur(12px);z-index:-1}
+.rkd{position:absolute;inset:0;transform-style:preserve-3d}
+.rk{position:absolute;inset:0;transform-style:preserve-3d;animation:rk 26s linear infinite}
+@keyframes rk{from{transform:rotateX(-22deg) rotateY(0deg) rotateZ(0deg)}50%{transform:rotateX(-30deg) rotateY(180deg) rotateZ(4deg)}to{transform:rotateX(-22deg) rotateY(360deg) rotateZ(0deg)}}
+.rk .face{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:5px;transform-style:preserve-3d}
+.rk .face img{width:100%;height:100%;object-fit:cover;border-radius:9px;border:1px solid rgba(255,214,90,.55);box-shadow:0 0 14px rgba(242,180,0,.35),inset 0 0 0 1px rgba(0,0,0,.4);opacity:.92;background:#0b0907}
+.rk.paused{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.rk{animation:none;transform:rotateX(-22deg) rotateY(-35deg)}}
 /* motion */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
@@ -360,6 +372,7 @@ nav ul a.on{color:var(--ink)}nav ul a.on::after{transform:scaleX(1)}
  <div class="wrap">
   <h2>Réalisations</h2>
   <p class="lead">Nos premières créations : identité animée, musique et bande-annonce du studio, réalisées de A à Z.</p>
+  <div class="rubik" aria-hidden="true"><div class="rkd" id="rkd"><div class="rk" id="rk"></div></div></div>
   <div class="reel" id="reel" tabindex="0" aria-label="Réalisations, faire défiler horizontalement"></div>
   <div class="rnav">
    <span class="note">Les premiers films de mariage arrivent en mars 2027.</span>
@@ -607,9 +620,17 @@ $('copy').addEventListener('click',async()=>{
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});}}
 </script>
 <script>
+{const rk=document.getElementById('rk');if(rk){const order=[9,3,1,6,10,4,7,2,5,11,8,12];let n=0;
+ rk.innerHTML=['fa','fb','fc','fd','fe','ff'].map(f=>'<div class="face '+f+'">'+Array.from({length:9},()=>{const k=order[n++%order.length];return '<img src="cube/t'+k+'.jpg" alt="" width="300" height="300" loading="lazy" decoding="async">'}).join('')+'</div>').join('');
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>rk.classList.toggle('paused',!e.isIntersecting)),{threshold:0}).observe(rk);}}
+</script>
+<script>
 {const place=()=>{
   const sc=document.getElementById('cube');
   if(sc){const h=sc.offsetWidth/2,k=+(sc.dataset.k||0);sc.querySelectorAll('.cf').forEach((f,i)=>f.style.transform=`rotateY(${i*90}deg) translateZ(${h}px)`);sc.style.transform=`translateZ(${-h}px) rotateX(-8deg) rotateY(${-90*k}deg)`;}
+  const d=document.getElementById('rkd'),rk=document.getElementById('rk');
+  if(d&&rk){const h=d.offsetWidth/2;d.style.transform=`translateZ(${-h}px)`;const R={fa:'rotateY(0deg)',fb:'rotateY(90deg)',fc:'rotateY(180deg)',fd:'rotateY(270deg)',fe:'rotateX(90deg)',ff:'rotateX(-90deg)'};
+   rk.querySelectorAll('.face').forEach(f=>{const c=[...f.classList].find(x=>R[x]);f.style.transform=`${R[c]} translateZ(${h}px)`});}
  };window.__placeCubes=place;place();addEventListener('load',place);addEventListener('resize',place);}
 </script>
 </body>
