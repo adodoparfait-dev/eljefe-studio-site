@@ -224,14 +224,15 @@ footer.flat{position:relative}
 
 /* rubik photo cube */
 #realisations{overflow-x:clip}
-.rubik{--s:min(260px,58vw);position:relative;width:var(--s);height:var(--s);margin:56px auto 76px;perspective:1200px}
+.rubikbox{position:relative;overflow:hidden;height:min(380px,86vw);margin:20px 0 24px;display:grid;place-items:center;contain:paint}
+.rubik{--s:min(200px,46vw);position:relative;width:200px;max-width:46vw;aspect-ratio:1;perspective:1100px}
 .rubik::before{content:"";position:absolute;left:-60%;right:-60%;top:-40%;bottom:-50%;background:radial-gradient(45% 40% at 50% 50%,rgba(242,180,0,.22),transparent 70%);z-index:-1;pointer-events:none}
 .rubik::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-34%;height:24%;background:radial-gradient(50% 50% at 50% 50%,rgba(242,180,0,.3),transparent 70%);filter:blur(12px);z-index:-1}
 .rkd{position:absolute;inset:0;transform-style:preserve-3d}
 .rk{position:absolute;inset:0;transform-style:preserve-3d;animation:rk 26s linear infinite}
 @keyframes rk{from{transform:rotateX(-22deg) rotateY(0deg) rotateZ(0deg)}50%{transform:rotateX(-30deg) rotateY(180deg) rotateZ(4deg)}to{transform:rotateX(-22deg) rotateY(360deg) rotateZ(0deg)}}
-.rk .face{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:5px;transform-style:preserve-3d}
-.rk .face img{width:100%;height:100%;object-fit:cover;border-radius:9px;border:1px solid rgba(255,214,90,.55);box-shadow:0 0 14px rgba(242,180,0,.35),inset 0 0 0 1px rgba(0,0,0,.4);opacity:.92;background:#0b0907}
+.rk .face{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:4px;padding:4px}
+.rk .face img{display:block;width:100%;height:100%;object-fit:cover;border-radius:7px;border:1px solid rgba(255,214,90,.4);box-shadow:0 0 8px rgba(242,180,0,.22);opacity:.9;background:#0b0907}
 .rk.paused{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.rk{animation:none;transform:rotateX(-22deg) rotateY(-35deg)}}
 /* motion */
@@ -372,7 +373,7 @@ nav ul a.on{color:var(--ink)}nav ul a.on::after{transform:scaleX(1)}
  <div class="wrap">
   <h2>Réalisations</h2>
   <p class="lead">Nos premières créations : identité animée, musique et bande-annonce du studio, réalisées de A à Z.</p>
-  <div class="rubik" aria-hidden="true"><div class="rkd" id="rkd"><div class="rk" id="rk"></div></div></div>
+  <div class="rubikbox" aria-hidden="true"><div class="rubik"><div class="rkd" id="rkd"><div class="rk" id="rk"></div></div></div></div>
   <div class="reel" id="reel" tabindex="0" aria-label="Réalisations, faire défiler horizontalement"></div>
   <div class="rnav">
    <span class="note">Les premiers films de mariage arrivent en mars 2027.</span>
