@@ -213,16 +213,12 @@ footer.flat{position:relative}
 .name{justify-items:center;text-align:center;overflow:hidden}
 .cubewrap{--s:min(300px,62vw);width:var(--s);height:var(--s);perspective:1100px;margin:6px auto 18px;position:relative}
 .cubewrap::after{content:"";position:absolute;left:-15%;right:-15%;bottom:-16%;height:22%;background:radial-gradient(50% 50% at 50% 50%,rgba(242,180,0,.35),transparent 70%);filter:blur(10px);z-index:-1}
-.cube{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--s)/-2)) rotateX(-8deg) rotateY(0deg);transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
+.cube{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
 .cf{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(242,180,0,.45);border-radius:18px;background:radial-gradient(80% 80% at 50% 40%,#1c1509,#0b0907);box-shadow:inset 0 0 40px rgba(242,180,0,.12);backface-visibility:hidden}
 .cf i{font-style:normal;color:var(--mute);font-size:14px;letter-spacing:.04em}
 .cf img{width:58%;height:auto;filter:drop-shadow(0 0 18px rgba(242,180,0,.35))}
 .cf .old{font-size:clamp(34px,6vw,58px)}
 .cf .new{font-size:clamp(56px,10vw,100px)}
-.f1{transform:rotateY(0deg) translateZ(calc(var(--s)/2))}
-.f2{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
-.f3{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
-.f4{transform:rotateY(270deg) translateZ(calc(var(--s)/2))}
 .cubesr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(prefers-reduced-motion:reduce){.cube{transition:none}}
 
@@ -231,18 +227,13 @@ footer.flat{position:relative}
 .rubik{--s:min(260px,58vw);position:relative;width:var(--s);height:var(--s);margin:56px auto 76px;perspective:1200px}
 .rubik::before{content:"";position:absolute;left:-60%;right:-60%;top:-40%;bottom:-50%;background:radial-gradient(45% 40% at 50% 50%,rgba(242,180,0,.22),transparent 70%);z-index:-1;pointer-events:none}
 .rubik::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-34%;height:24%;background:radial-gradient(50% 50% at 50% 50%,rgba(242,180,0,.3),transparent 70%);filter:blur(12px);z-index:-1}
+.rkd{position:absolute;inset:0;transform-style:preserve-3d}
 .rk{position:absolute;inset:0;transform-style:preserve-3d;animation:rk 26s linear infinite}
-@keyframes rk{from{transform:translateZ(calc(var(--s)/-2)) rotateX(-22deg) rotateY(0deg) rotateZ(0deg)}50%{transform:translateZ(calc(var(--s)/-2)) rotateX(-30deg) rotateY(180deg) rotateZ(4deg)}to{transform:translateZ(calc(var(--s)/-2)) rotateX(-22deg) rotateY(360deg) rotateZ(0deg)}}
+@keyframes rk{from{transform:rotateX(-22deg) rotateY(0deg) rotateZ(0deg)}50%{transform:rotateX(-30deg) rotateY(180deg) rotateZ(4deg)}to{transform:rotateX(-22deg) rotateY(360deg) rotateZ(0deg)}}
 .rk .face{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:5px;transform-style:preserve-3d}
 .rk .face img{width:100%;height:100%;object-fit:cover;border-radius:9px;border:1px solid rgba(255,214,90,.55);box-shadow:0 0 14px rgba(242,180,0,.35),inset 0 0 0 1px rgba(0,0,0,.4);opacity:.92;background:#0b0907}
-.rk .fa{transform:rotateY(0deg) translateZ(calc(var(--s)/2))}
-.rk .fb{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
-.rk .fc{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
-.rk .fd{transform:rotateY(270deg) translateZ(calc(var(--s)/2))}
-.rk .fe{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
-.rk .ff{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
 .rk.paused{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.rk{animation:none;transform:translateZ(calc(var(--s)/-2)) rotateX(-22deg) rotateY(-35deg)}}
+@media(prefers-reduced-motion:reduce){.rk{animation:none;transform:rotateX(-22deg) rotateY(-35deg)}}
 /* motion */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
@@ -381,7 +372,7 @@ nav ul a.on{color:var(--ink)}nav ul a.on::after{transform:scaleX(1)}
  <div class="wrap">
   <h2>Réalisations</h2>
   <p class="lead">Nos premières créations : identité animée, musique et bande-annonce du studio, réalisées de A à Z.</p>
-  <div class="rubik" aria-hidden="true"><div class="rk" id="rk"></div></div>
+  <div class="rubik" aria-hidden="true"><div class="rkd" id="rkd"><div class="rk" id="rk"></div></div></div>
   <div class="reel" id="reel" tabindex="0" aria-label="Réalisations, faire défiler horizontalement"></div>
   <div class="rnav">
    <span class="note">Les premiers films de mariage arrivent en mars 2027.</span>
@@ -622,9 +613,9 @@ $('copy').addEventListener('click',async()=>{
 </script>
 <script>
 {const c=document.getElementById('cube');if(c){let k=0,t=null;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const go=()=>{k++;c.style.transform=`translateZ(calc(var(--s)/-2)) rotateX(-8deg) rotateY(${-90*k}deg)`;};
+ const go=()=>{k++;c.dataset.k=k;window.__placeCubes&&window.__placeCubes();};
  const start=()=>{if(!t)t=setInterval(go,2800)},stop=()=>{clearInterval(t);t=null};
- if(rm){c.style.transform='translateZ(calc(var(--s)/-2)) rotateY(-90deg)';}
+ if(rm){c.dataset.k=1;window.__placeCubes&&window.__placeCubes();}
  else if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?start():stop()),{threshold:.3}).observe(c);}else start();
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});}}
 </script>
@@ -632,6 +623,15 @@ $('copy').addEventListener('click',async()=>{
 {const rk=document.getElementById('rk');if(rk){const order=[9,3,1,6,10,4,7,2,5,11,8,12];let n=0;
  rk.innerHTML=['fa','fb','fc','fd','fe','ff'].map(f=>'<div class="face '+f+'">'+Array.from({length:9},()=>{const k=order[n++%order.length];return '<img src="cube/t'+k+'.jpg" alt="" width="300" height="300" loading="lazy" decoding="async">'}).join('')+'</div>').join('');
  if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>rk.classList.toggle('paused',!e.isIntersecting)),{threshold:0}).observe(rk);}}
+</script>
+<script>
+{const place=()=>{
+  const sc=document.getElementById('cube');
+  if(sc){const h=sc.offsetWidth/2,k=+(sc.dataset.k||0);sc.querySelectorAll('.cf').forEach((f,i)=>f.style.transform=`rotateY(${i*90}deg) translateZ(${h}px)`);sc.style.transform=`translateZ(${-h}px) rotateX(-8deg) rotateY(${-90*k}deg)`;}
+  const d=document.getElementById('rkd'),rk=document.getElementById('rk');
+  if(d&&rk){const h=d.offsetWidth/2;d.style.transform=`translateZ(${-h}px)`;const R={fa:'rotateY(0deg)',fb:'rotateY(90deg)',fc:'rotateY(180deg)',fd:'rotateY(270deg)',fe:'rotateX(90deg)',ff:'rotateX(-90deg)'};
+   rk.querySelectorAll('.face').forEach(f=>{const c=[...f.classList].find(x=>R[x]);f.style.transform=`${R[c]} translateZ(${h}px)`});}
+ };window.__placeCubes=place;place();addEventListener('load',place);addEventListener('resize',place);}
 </script>
 </body>
 </html>
