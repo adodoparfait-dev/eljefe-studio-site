@@ -239,6 +239,16 @@ footer.flat{position:relative}
 .rubikbox::before{content:"";position:absolute;left:-40%;right:-40%;bottom:0;height:48%;background-image:linear-gradient(rgba(242,180,0,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(242,180,0,.45) 1px,transparent 1px);background-size:40px 40px;transform:perspective(300px) rotateX(58deg);transform-origin:50% 100%;-webkit-mask-image:radial-gradient(55% 90% at 50% 100%,#000 25%,transparent 80%);mask-image:radial-gradient(55% 90% at 50% 100%,#000 25%,transparent 80%);pointer-events:none;z-index:0}
 .rubikbox::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(242,180,0,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(242,180,0,.13) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(55% 55% at 50% 45%,#000 20%,transparent 70%);mask-image:radial-gradient(55% 55% at 50% 45%,#000 20%,transparent 70%);pointer-events:none;z-index:0}
 .rubikbox>.rubik{z-index:1}
+
+.rubikbox .rubik{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.rubikbox .rk .face img{transition:border-color .4s,box-shadow .4s,opacity .4s}
+.rubikbox{border-radius:24px;border:1px solid transparent;transition:border-color .4s,background-color .4s}
+.rubikbox:hover{border-color:rgba(242,180,0,.5);background-color:rgba(242,180,0,.03)}
+.rubikbox:hover .rubik{transform:scale(1.1)}
+.rubikbox:hover .rk .face img{border-color:rgba(255,214,90,.95);box-shadow:0 0 16px rgba(255,200,60,.6);opacity:1}
+.rubikbox .glowspot{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(242,180,0,.18),transparent 60%);z-index:0}
+.rubikbox:hover .glowspot{opacity:1}
+@media(prefers-reduced-motion:reduce){.rubikbox:hover .rubik{transform:none}}
 /* motion */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
@@ -377,7 +387,7 @@ nav ul a.on{color:var(--ink)}nav ul a.on::after{transform:scaleX(1)}
  <div class="wrap">
   <h2>Réalisations</h2>
   <p class="lead">Nos premières créations : identité animée, musique et bande-annonce du studio, réalisées de A à Z.</p>
-  <div class="rubikbox" aria-hidden="true"><div class="rubik"><div class="rkd" id="rkd"><div class="rk" id="rk"></div></div></div></div>
+  <div class="rubikbox" aria-hidden="true"><div class="glowspot"></div><div class="rubik"><div class="rkd" id="rkd"><div class="rk" id="rk"></div></div></div></div>
   <div class="reel" id="reel" tabindex="0" aria-label="Réalisations, faire défiler horizontalement"></div>
   <div class="rnav">
    <span class="note">Les premiers films de mariage arrivent en mars 2027.</span>
@@ -521,11 +531,11 @@ const steps=[
 document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('');
 
 const reel=[
- ['bande-annonce-verticale','Bande-annonce El Jefe, format Reels','Écriture, montage, musique et motion design : la version verticale pour Instagram.',1],
  ['intro-projecteur','Intro animée du logo','La plume et la caméra s\'animent, le projecteur s\'allume.',1],
  ['jingle','Jingle El Jefe Studio','Musique originale, voix et animation du logo, en 12 secondes.',0],
  ['transition-projecteur','Transition projecteur','Une transition de marque pour enchaîner deux séquences.',0],
- ['fin-projecteur','Carte de fin','Le projecteur affiche l\'identité du studio en fin de vidéo.',0]
+ ['fin-projecteur','Carte de fin','Le projecteur affiche l\'identité du studio en fin de vidéo.',0],
+ ['bande-annonce-verticale','Bande-annonce El Jefe, format Reels','Écriture, montage, musique et motion design : la version verticale pour Instagram.',1]
 ];
 const R=document.getElementById('reel');
 R.innerHTML=reel.map(([f,t,c,v])=>`<figure class="${v?'v':''}"><div class="frame"><video src="reel/${f}.mp4" poster="reel/${f}.jpg" controls playsinline preload="none" aria-label="${t}"></video></div><figcaption><b>${t}</b>${c}</figcaption></figure>`).join('');
@@ -637,6 +647,10 @@ $('copy').addEventListener('click',async()=>{
   if(d&&rk){const h=d.offsetWidth/2;d.style.transform=`translateZ(${-h}px)`;const R={fa:'rotateY(0deg)',fb:'rotateY(90deg)',fc:'rotateY(180deg)',fd:'rotateY(270deg)',fe:'rotateX(90deg)',ff:'rotateX(-90deg)'};
    rk.querySelectorAll('.face').forEach(f=>{const c=[...f.classList].find(x=>R[x]);f.style.transform=`${R[c]} translateZ(${h}px)`});}
  };window.__placeCubes=place;place();addEventListener('load',place);addEventListener('resize',place);}
+</script>
+<script>
+{const bx=document.querySelector('.rubikbox');if(bx){bx.addEventListener('pointermove',e=>{const r=bx.getBoundingClientRect();bx.style.setProperty('--mx',(e.clientX-r.left)+'px');bx.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+ const rk=document.getElementById('rk');bx.addEventListener('pointerenter',()=>{if(rk)rk.style.animationDuration='40s'});bx.addEventListener('pointerleave',()=>{if(rk)rk.style.animationDuration=''});}}
 </script>
 </body>
 </html>
